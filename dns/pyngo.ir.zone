@@ -1,0 +1,46 @@
+; ============================================================
+; pyngo.ir — DNS zone file (Cloudflare-ready)
+; ------------------------------------------------------------
+; Purpose : GitHub Pages custom domain for the pyngo project site
+;           (repo pyngoteam/pyngoteam, default site pyngoteam.github.io)
+;
+; Import  : Cloudflare Dashboard → pyngo.ir → DNS → Records
+;           → Import and Export → Import DNS records
+;           (pick this file; keep "Proxy imported DNS records" OFF)
+;
+; Notes   :
+;   • Every record is pinned to DNS-only with cf-proxied:false,
+;     because Cloudflare's proxy can interfere with GitHub Pages
+;     custom-domain verification and HTTPS certificate issuance.
+;   • SOA and NS records are managed automatically by Cloudflare
+;     and are intentionally omitted from this file.
+;   • Do not add wildcard (*) records — GitHub warns they risk
+;     domain takeover.
+;   • After importing, add pyngo.ir under GitHub:
+;     repo → Settings → Pages → Custom domain.
+; ============================================================
+
+$ORIGIN pyngo.ir.
+$TTL 3600
+
+; --- Apex domain → GitHub Pages (IPv4) ---
+@       IN  A       185.199.108.153  ; GitHub Pages A record cf_tags=cf-proxied:false
+@       IN  A       185.199.109.153  ; GitHub Pages A record cf_tags=cf-proxied:false
+@       IN  A       185.199.110.153  ; GitHub Pages A record cf_tags=cf-proxied:false
+@       IN  A       185.199.111.153  ; GitHub Pages A record cf_tags=cf-proxied:false
+
+; --- Apex domain → GitHub Pages (IPv6, optional but recommended) ---
+@       IN  AAAA    2606:50c0:8000::153  ; GitHub Pages AAAA record cf_tags=cf-proxied:false
+@       IN  AAAA    2606:50c0:8001::153  ; GitHub Pages AAAA record cf_tags=cf-proxied:false
+@       IN  AAAA    2606:50c0:8002::153  ; GitHub Pages AAAA record cf_tags=cf-proxied:false
+@       IN  AAAA    2606:50c0:8003::153  ; GitHub Pages AAAA record cf_tags=cf-proxied:false
+
+; --- www subdomain → GitHub Pages default domain ---
+; Must point at pyngoteam.github.io (no repo name, trailing dot required).
+; GitHub will automatically redirect www.pyngo.ir ↔ pyngo.ir.
+www     IN  CNAME   pyngoteam.github.io.  ; GitHub Pages CNAME cf_tags=cf-proxied:false
+
+; --- Optional: GitHub Pages domain verification TXT record ---
+; Add this only if GitHub gives you a token under
+; Account Settings → Pages → Add a domain; replace the placeholder.
+; _github-pages-challenge-pyngoteam  IN  TXT  "REPLACE_WITH_GITHUB_TOKEN"

@@ -13,10 +13,12 @@ A cute, minimal "coming soon" landing page for **pyngo / پینگو**.
 
 ```
 pyngo/
-├── index.html   # semantic markup, inline SVG penguin & star sprite
-├── styles.css   # design tokens, layout, theme, animations
-├── script.js    # optional progressive enhancements
-└── README.md    # this file
+├── index.html            # semantic markup, inline SVG penguin & star sprite
+├── styles.css            # design tokens, layout, theme, animations
+├── script.js             # optional progressive enhancements
+├── dns/
+│   └── pyngo.ir.zone     # Cloudflare-ready DNS zone file for GitHub Pages
+└── README.md             # this file
 ```
 
 ## How to view it
@@ -95,6 +97,19 @@ Key decisions I made along the way:
 - **Progressive enhancement** — the page is complete without JavaScript; interactions are strictly extra.
 - **Motion safety** — `prefers-reduced-motion` is respected in CSS and in JS, including the click burst and tilt.
 - **RTL-first typography** — Persian fonts, Persian digits, ZWNJ, and removal of Latin-only styling.
+
+---
+
+## DNS for pyngo.ir (Cloudflare + GitHub Pages)
+
+`dns/pyngo.ir.zone` is a BIND-format zone file ready to import at
+**Cloudflare Dashboard → pyngo.ir → DNS → Records → Import and Export → Import DNS records**. It contains:
+
+- four `A` records at `@` → `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`
+- four `AAAA` records at `@` → `2606:50c0:8000::153` … `8003::153`
+- `www` `CNAME` → `pyngoteam.github.io.`
+
+Every record is pinned DNS-only with `cf_tags=cf-proxied:false` (Cloudflare's import tag), because the Cloudflare proxy can break GitHub Pages domain verification and HTTPS issuance. SOA/NS are omitted since Cloudflare manages them. After importing, enable GitHub Pages on `main` / root and set the custom domain to `pyngo.ir` in repo Settings → Pages; GitHub will create the `CNAME` file and redirect between apex and `www`.
 
 ---
 
