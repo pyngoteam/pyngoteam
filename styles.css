@@ -1,0 +1,428 @@
+/* ============================================================
+   pyngo — landing page styles
+   ------------------------------------------------------------
+   1. Design tokens
+   2. Reset & base
+   3. Background layers (glow, blobs, dot grid)
+   4. Sparkles
+   5. Hero layout
+   6. Mascot badge (tilt, hover, hop, particles)
+   7. Wordmark, "coming soon" pill, tagline, footer
+   8. Keyframes
+   9. Responsive & reduced motion
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  color-scheme: dark;
+
+  /* primary — light purple */
+  --lav-200: #e6d9ff;
+  --lav-300: #d8c5ff;
+  --lav-400: #bfa0f5;
+  --lav-500: #a882ec;
+  --lav-700: #7b57c7;
+
+  /* dark night surface */
+  --night-900: #0b0812;
+  --night-800: #0e0a17;
+  --on-lav: #150f22;
+
+  /* text on dark */
+  --ink: #f5f0ff;
+  --ink-soft: #b6abd3;
+  --ink-faint: #9a8fbb;
+
+  /* typography */
+  --font-body: "Estedad", "Vazirmatn", Tahoma, system-ui, sans-serif;
+  --font-display: "Lalezar", "Estedad", Tahoma, system-ui, sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--night-800);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 2rem 1.5rem 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--lav-300);
+  color: var(--on-lav);
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 3. Background layers ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(55rem 40rem at 12% 8%, rgba(139, 107, 214, 0.3) 0%, transparent 62%),
+    radial-gradient(50rem 40rem at 88% 92%, rgba(93, 63, 168, 0.32) 0%, transparent 60%),
+    radial-gradient(40rem 30rem at 50% 45%, rgba(168, 130, 236, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, var(--night-800), var(--night-900));
+}
+
+/* faint dot grid, fading out around the centre */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(216, 197, 255, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 28%, #000 100%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 28%, #000 100%);
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.blob--one {
+  width: 28rem;
+  height: 28rem;
+  background: var(--lav-700);
+  opacity: 0.42;
+  top: -9rem;
+  left: -7rem;
+}
+
+.blob--two {
+  width: 24rem;
+  height: 24rem;
+  background: #5c3fa8;
+  opacity: 0.45;
+  bottom: -8rem;
+  right: -5rem;
+  animation-delay: -7s;
+}
+
+.blob--three {
+  width: 15rem;
+  height: 15rem;
+  background: var(--lav-500);
+  opacity: 0.22;
+  top: 58%;
+  left: 10%;
+  animation-delay: -12s;
+}
+
+/* ---------- 4. Sparkles ---------- */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--lav-300);
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.sparkle--1 { top: 19%; left: 23%; width: 18px; animation-delay: 0s; }
+.sparkle--2 { top: 25%; right: 21%; width: 13px; color: var(--lav-400); animation-delay: -1.5s; }
+.sparkle--3 { bottom: 20%; left: 27%; width: 12px; color: var(--lav-400); animation-delay: -2.8s; }
+.sparkle--4 { bottom: 24%; right: 25%; width: 16px; animation-delay: -0.8s; }
+
+/* ---------- 5. Hero layout ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+  margin-block: auto;
+  padding: 1rem 0 2.75rem;
+}
+
+/* ---------- 6. Mascot badge ---------- */
+.badge {
+  position: relative;
+  width: clamp(11rem, 34vw, 14.5rem);
+  aspect-ratio: 1;
+  margin-bottom: 2.1rem;
+  display: grid;
+  place-items: center;
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+.mascot-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  scale: 1;
+  transition: scale 0.3s var(--ease-out);
+  /* updated from script.js on pointer move (2.5D tilt) */
+  transform: perspective(720px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
+.mascot-button:hover {
+  scale: 1.035;
+}
+
+.mascot-button:active {
+  scale: 0.97;
+}
+
+.mascot-button:focus-visible {
+  outline: 3px solid var(--lav-300);
+  outline-offset: 6px;
+}
+
+/* the glowing lavender disc behind the penguin */
+.mascot-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--lav-300), var(--lav-500));
+  box-shadow:
+    0 26px 60px -16px rgba(168, 130, 236, 0.55),
+    0 0 0 1px rgba(216, 197, 255, 0.25),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.22);
+  transition: box-shadow 0.35s ease;
+}
+
+.mascot-button:hover::before,
+.mascot-button:focus-visible::before {
+  box-shadow:
+    0 30px 70px -14px rgba(168, 130, 236, 0.75),
+    0 0 0 1px rgba(216, 197, 255, 0.4),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.mascot {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: auto;
+  margin-top: 6%;
+  animation: bob 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 12px 14px rgba(11, 8, 18, 0.35));
+  pointer-events: none;
+}
+
+.mascot__eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blink 5.4s infinite;
+}
+
+.mascot__shadow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: shadow 4.6s ease-in-out infinite;
+}
+
+/* little stars that fly out when the penguin is clicked */
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size, 9px);
+  height: var(--size, 9px);
+  margin: calc(var(--size, 9px) / -2) 0 0 calc(var(--size, 9px) / -2);
+  background: var(--color, var(--lav-300));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- 7. Wordmark, pill, tagline, footer ---------- */
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 17vw, 6.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--ink);
+  user-select: none;
+  padding-inline: 0.15em;
+  animation: rise 0.9s var(--ease-out) 0.08s both;
+}
+
+.wordmark__dot {
+  color: var(--lav-400);
+}
+
+.soon {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.5rem 0.55rem;
+  border-radius: 999px;
+  background: var(--lav-300);
+  color: var(--on-lav);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  box-shadow: 0 14px 30px -10px rgba(168, 130, 236, 0.5);
+  animation: rise 0.9s var(--ease-out) 0.16s both;
+}
+
+.soon__pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--on-lav);
+  flex: none;
+}
+
+.soon__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--on-lav);
+  animation: ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.tagline {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 2.9vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.85;
+  max-width: 24rem;
+  animation: rise 0.9s var(--ease-out) 0.24s both;
+}
+
+.tagline strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  animation: rise 0.9s var(--ease-out) 0.32s both;
+}
+
+.footer__star {
+  color: var(--lav-400);
+}
+
+/* ---------- 8. Keyframes ---------- */
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(2rem, -1.6rem, 0) scale(1.08); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50%      { opacity: 0.95; transform: scale(1.15) rotate(20deg); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.16; }
+  50%      { transform: scaleX(0.8); opacity: 0.08; }
+}
+
+@keyframes ping {
+  0%        { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2.9); opacity: 0; }
+}
+
+/* ---------- 9. Responsive & reduced motion ---------- */
+@media (max-width: 480px) {
+  .badge {
+    margin-bottom: 1.7rem;
+  }
+
+  .sparkle--1 { top: 15%; left: 10%; }
+  .sparkle--2 { top: 18%; right: 10%; }
+  .sparkle--3 { bottom: 18%; left: 12%; }
+  .sparkle--4 { bottom: 20%; right: 11%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .mascot-button {
+    will-change: auto;
+  }
+}

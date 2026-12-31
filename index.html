@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پینگو — به‌زودی</title>
+  <meta name="description" content="پینگو به‌زودی می‌آید. یه چیز بامزه تو راهه!" />
+  <meta name="theme-color" content="#0e0a17" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="پینگو — به‌زودی" />
+  <meta property="og:description" content="یه چیز بامزه تو راهه! به‌زودی می‌بینمت!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>" />
+
+  <!-- Persian typefaces: Estedad (UI) + Lalezar (display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300..800&family=Lalezar&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Reusable icon definitions -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12C7.5 10.2 11.1 6.6 12 0Z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Background layers -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="blob blob--one" aria-hidden="true"></div>
+  <div class="blob blob--two" aria-hidden="true"></div>
+  <div class="blob blob--three" aria-hidden="true"></div>
+
+  <div class="sparkles" aria-hidden="true">
+    <svg class="sparkle sparkle--1" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+    <svg class="sparkle sparkle--2" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+    <svg class="sparkle sparkle--3" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+    <svg class="sparkle sparkle--4" viewBox="0 0 24 24"><use href="#icon-sparkle" /></svg>
+  </div>
+
+  <main class="hero">
+    <!-- Classic little penguin mascot (clickable!) -->
+    <div class="badge">
+      <button class="mascot-button" type="button" aria-label="پنگوئن بامزه؛ لمسش کن!">
+        <svg class="mascot" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+          <!-- ground shadow -->
+          <ellipse class="mascot__shadow" cx="120" cy="240" rx="58" ry="9" fill="#0b0812" opacity="0.16" />
+
+          <!-- feet -->
+          <path d="M78 224 C64 226 46 232 44 240 C42 248 58 250 76 248 C86 247 92 242 92 236 Z" fill="#f3a83b" />
+          <path d="M162 224 C176 226 194 232 196 240 C198 248 182 250 164 248 C154 247 148 242 148 236 Z" fill="#f3a83b" />
+
+          <!-- body -->
+          <path d="M120 22 C166 22 196 62 196 114 C196 176 166 228 120 228 C74 228 44 176 44 114 C44 62 74 22 120 22 Z" fill="#1b1b1b" />
+
+          <!-- white belly + face patch -->
+          <path d="M120 74 C152 74 172 108 172 150 C172 192 150 222 120 222 C90 222 68 192 68 150 C68 108 88 74 120 74 Z" fill="#ffffff" />
+          <ellipse cx="100" cy="96" rx="17" ry="20" fill="#ffffff" />
+          <ellipse cx="140" cy="96" rx="17" ry="20" fill="#ffffff" />
+
+          <!-- eyes -->
+          <g class="mascot__eye">
+            <ellipse cx="100" cy="96" rx="6.5" ry="8.5" fill="#121212" />
+            <circle cx="102.5" cy="93" r="2.4" fill="#ffffff" />
+          </g>
+          <g class="mascot__eye">
+            <ellipse cx="140" cy="96" rx="6.5" ry="8.5" fill="#121212" />
+            <circle cx="142.5" cy="93" r="2.4" fill="#ffffff" />
+          </g>
+
+          <!-- cheeks -->
+          <ellipse cx="80" cy="120" rx="9" ry="5.5" fill="#f7c2e0" opacity="0.9" />
+          <ellipse cx="160" cy="120" rx="9" ry="5.5" fill="#f7c2e0" opacity="0.9" />
+
+          <!-- beak -->
+          <path d="M108 114 Q120 108 132 114 Q127 131 120 133 Q113 131 108 114 Z" fill="#f3a83b" />
+
+          <!-- flippers -->
+          <path d="M54 110 C36 128 26 158 30 180 C33 194 46 188 54 170 C60 156 62 130 62 118 Z" fill="#1b1b1b" />
+          <path d="M186 110 C204 128 214 158 210 180 C207 194 194 188 186 170 C180 156 178 130 178 118 Z" fill="#1b1b1b" />
+        </svg>
+      </button>
+    </div>
+
+    <h1 class="wordmark">پینگو<span class="wordmark__dot" aria-hidden="true">.</span></h1>
+
+    <p class="soon">
+      <span class="soon__pulse" aria-hidden="true"></span>
+      به‌زودی
+    </p>
+
+    <p class="tagline">یه چیز <strong>بامزه</strong> تو راهه!<br />به‌زودی می‌بینمت!</p>
+  </main>
+
+  <footer class="footer">
+    <span>© <span data-year>۲۰۲۶</span> پینگو</span>
+    <span class="footer__star" aria-hidden="true">✦</span>
+    <span>با عشق</span>
+  </footer>
+</body>
+</html>
